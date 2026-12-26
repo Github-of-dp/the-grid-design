@@ -7,6 +7,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        html { scroll-behavior: smooth; }
         body {
             background-color: #EFEBE3;
             background-image:
@@ -27,105 +28,231 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .poster-frame { aspect-ratio: 1414 / 2000; }
 
-        /* Hover focus: blur background, lift hovered card */
-        #hover-blur-backdrop {
+        /* Sticky top bar + morphing centered-to-left wordmark */
+        #top-nav {
+            background: rgba(239, 235, 227, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(221, 214, 201, 0.7);
+        }
+        #brand-mark {
+            transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), font-size 360ms cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 360ms ease;
+        }
+        body.is-scrolled #hero-slot {
+            opacity: 0;
+            pointer-events: none;
+        }
+        body:not(.is-scrolled) #nav-brand {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-6px);
+        }
+        body.is-scrolled #nav-brand {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* Spotlight hover: blur everything except the hovered poster */
+        #spotlight-veil {
             opacity: 0;
             pointer-events: none;
             backdrop-filter: blur(0px);
             -webkit-backdrop-filter: blur(0px);
-            background: rgba(44, 42, 39, 0);
-            transition: opacity 240ms ease, backdrop-filter 240ms ease, background 240ms ease;
+            background: rgba(239, 235, 227, 0);
+            transition: opacity 220ms ease, backdrop-filter 220ms ease, background 220ms ease;
         }
-        body.has-hover-focus #hover-blur-backdrop {
+        body.has-spotlight #spotlight-veil {
             opacity: 1;
-            backdrop-filter: blur(9px);
-            -webkit-backdrop-filter: blur(9px);
-            background: rgba(44, 42, 39, 0.28);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: rgba(44, 42, 39, 0.32);
+        }
+        body.has-spotlight #top-nav,
+        body.has-spotlight #archive-controls,
+        body.has-spotlight #about-section,
+        body.has-spotlight #contact-section {
+            filter: blur(6px);
+            transition: filter 220ms ease;
+        }
+        #top-nav,
+        #archive-controls,
+        #about-section,
+        #contact-section {
+            transition: filter 220ms ease;
         }
         .poster-card {
             position: relative;
-            z-index: 1;
-            transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 220ms ease;
+            z-index: 10;
+            transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 220ms ease, filter 220ms ease, opacity 220ms ease;
         }
-        .poster-card:hover {
-            z-index: 30;
-            transform: scale(1.14) translateY(-4px);
+        body.has-spotlight .poster-card:not(.is-hovered) {
+            filter: blur(7px) saturate(0.75);
+            opacity: 0.55;
+        }
+        .poster-card.is-hovered {
+            z-index: 40;
+            transform: scale(1.12) translateY(-4px);
             border-color: #A97C50;
-            box-shadow: 0 28px 60px rgba(28, 27, 25, 0.42);
+            box-shadow: 0 30px 70px rgba(20, 19, 17, 0.48);
+            filter: none;
+            opacity: 1;
+        }
+
+        /* Scroll-in reveal for posters */
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 520ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 <body class="text-[#2C2A27] min-h-screen w-full flex flex-col antialiased overflow-x-hidden">
 
-    <!-- Hover Backdrop Blur Layer -->
-    <div id="hover-blur-backdrop" class="fixed inset-0 z-20" aria-hidden="true"></div>
+    <!-- Full-screen spotlight blur veil (sits behind active poster-card z-40) -->
+    <div id="spotlight-veil" class="fixed inset-0 z-30" aria-hidden="true"></div>
 
-    <!-- Header -->
-    <header class="w-full max-w-7xl mx-auto px-4 pt-5 pb-3 flex flex-wrap items-end justify-between gap-4 relative z-10">
-        <div class="flex items-center gap-3">
-            <span class="bg-[#2C2A27] text-[#EFEBE3] px-3 py-1.5 rounded-lg text-xs font-black tracking-widest">TGD</span>
-            <div>
-                <h1 class="text-2xl md:text-3xl font-black tracking-tight uppercase leading-none">
-                    Poster <span class="text-[#A97C50]">Catalog</span>
-                </h1>
-            </div>
-        </div>
-        <div class="text-[10px] font-bold uppercase tracking-widest text-[#857B6D]">
-            The Grid Design // 1414×2000
+    <!-- Sticky Navigation Bar -->
+    <header id="top-nav" class="sticky top-0 z-20 w-full">
+        <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
+            <a id="nav-brand" href="#top" class="transition-all duration-300 flex items-center gap-2.5">
+                <span class="bg-[#2C2A27] text-[#EFEBE3] px-2.5 py-1 rounded text-[10px] font-black tracking-widest">TGD</span>
+                <span class="text-xs font-black uppercase tracking-[0.22em]">The Grid Design</span>
+            </a>
+
+            <nav class="flex items-center gap-5 text-[11px] font-bold uppercase tracking-widest text-[#5C5449]">
+                <a href="#gallery" class="hover:text-[#A97C50] transition-colors">Gallery</a>
+                <a href="#about-section" class="hover:text-[#A97C50] transition-colors">About</a>
+                <a href="#contact-section" class="hover:text-[#A97C50] transition-colors">Contact</a>
+            </nav>
         </div>
     </header>
 
-    <!-- Marquee -->
-    <div class="w-full border-y border-[#DDD6C9] py-2 overflow-hidden bg-[#F6F2EB]/90 relative z-10">
-        <div id="marquee-track" class="animate-marquee-continuous text-[10px] font-bold tracking-widest text-[#857B6D] uppercase whitespace-nowrap flex items-center gap-4"></div>
+    <!-- Centered Opening Hero (morphs into top-left logo on scroll) -->
+    <section id="top" class="w-full max-w-7xl mx-auto px-4 pt-16 pb-12 md:pt-24 md:pb-16 text-center relative z-10">
+        <div id="hero-slot" class="transition-opacity duration-300 space-y-4">
+            <p class="text-[10px] font-black uppercase tracking-[0.35em] text-[#A97C50]">
+                Archival Print Index // Estd. 2026
+            </p>
+            <h1 id="brand-mark" class="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-[0.14em] text-[#2C2A27] leading-none">
+                The Grid Design
+            </h1>
+            <p class="max-w-xl mx-auto text-xs sm:text-sm text-[#5C5449] leading-relaxed">
+                Limited visual editions across motorsport, cinema, music, and footwear—built on a 1414×2000 grid.
+            </p>
+            <div class="pt-2">
+                <a href="#gallery" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2C2A27] text-[#EFEBE3] text-[10px] font-black uppercase tracking-widest hover:bg-[#A97C50] transition-colors">
+                    Scroll to Gallery <i class="fa-solid fa-arrow-down text-[9px]"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee + Filters -->
+    <div id="archive-controls" class="relative z-10">
+        <div class="w-full border-y border-[#DDD6C9] py-2 overflow-hidden bg-[#F6F2EB]/90">
+            <div id="marquee-track" class="animate-marquee-continuous text-[10px] font-bold tracking-widest text-[#857B6D] uppercase whitespace-nowrap flex items-center gap-4"></div>
+        </div>
+
+        <nav id="gallery" class="w-full max-w-7xl mx-auto px-4 mt-6 scroll-mt-20">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                    <button data-filter="all" onclick="filterCatalog('all', this)" class="filter-btn px-3.5 py-1.5 bg-[#A97C50] text-white font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer">All Prints</button>
+                    <button data-filter="Motorsport" onclick="filterCatalog('Motorsport', this)" class="filter-btn px-3.5 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer hover:border-[#A97C50]">Motorsport</button>
+                    <button data-filter="Cinema" onclick="filterCatalog('Cinema', this)" class="filter-btn px-3.5 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer hover:border-[#A97C50]">Cinema</button>
+                    <button data-filter="Music" onclick="filterCatalog('Music', this)" class="filter-btn px-3.5 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer hover:border-[#A97C50]">Music</button>
+                    <button data-filter="Shoes" onclick="filterCatalog('Shoes', this)" class="filter-btn px-3.5 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer hover:border-[#A97C50]">Shoes</button>
+                </div>
+                <span id="catalog-count" class="text-[10px] font-bold uppercase tracking-widest text-[#857B6D]"></span>
+            </div>
+        </nav>
     </div>
 
-    <!-- Category Filters -->
-    <nav class="w-full max-w-7xl mx-auto px-4 mt-4 relative z-10">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-            <button data-filter="all" onclick="filterCatalog('all', this)" class="filter-btn px-3.5 py-1.5 bg-[#A97C50] text-white font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer">All Prints</button>
-            <button data-filter="Motorsport" onclick="filterCatalog('Motorsport', this)" class="filter-btn px-3.5 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer hover:border-[#A97C50]">Motorsport</button>
-            <button data-filter="Cinema" onclick="filterCatalog('Cinema', this)" class="filter-btn px-3.5 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer hover:border-[#A97C50]">Cinema</button>
-            <button data-filter="Music" onclick="filterCatalog('Music', this)" class="filter-btn px-3.5 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer hover:border-[#A97C50]">Music</button>
-            <button data-filter="Shoes" onclick="filterCatalog('Shoes', this)" class="filter-btn px-3.5 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer hover:border-[#A97C50]">Shoes</button>
-        </div>
-    </nav>
-
-    <!-- Poster Grid -->
-    <main class="w-full max-w-7xl mx-auto px-4 my-6 flex-1 relative z-10">
-        <section id="poster-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></section>
+    <!-- Main Poster Grid -->
+    <main class="w-full max-w-7xl mx-auto px-4 mt-5 mb-20 flex-1">
+        <section id="poster-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></section>
     </main>
 
-    <!-- Full Poster Lightbox Modal -->
-    <div id="poster-lightbox" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-[#1C1B19]/80 backdrop-blur-md flex items-center justify-center p-4 md:p-8">
-        <div class="relative max-w-5xl w-full bg-[#F6F2EB] border border-[#DDD6C9] rounded-2xl p-4 md:p-6 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center max-h-[92vh] overflow-y-auto">
-            <button onclick="closeLightbox()" aria-label="Close poster view" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#EAE3D5] hover:bg-[#2C2A27] hover:text-[#EFEBE3] text-[#2C2A27] flex items-center justify-center transition-colors cursor-pointer z-10">
+    <!-- About Section -->
+    <section id="about-section" class="w-full max-w-7xl mx-auto px-4 py-14 border-t border-[#DDD6C9] scroll-mt-16 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-4">
+                <p class="text-[10px] font-black uppercase tracking-[0.25em] text-[#A97C50]">About</p>
+                <h2 class="text-2xl font-black uppercase tracking-tight mt-1">Built on Grid Discipline</h2>
+            </div>
+            <div class="md:col-span-8 space-y-4 text-sm text-[#5C5449] leading-relaxed">
+                <p>
+                    The Grid Design is an independent poster archive treating editorial typography, cut-out portraiture, and cultural subjects as numbered catalog plates. Every edition is composed for a uniform 1414×2000 portrait ratio.
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 text-xs">
+                    <div class="bg-[#F6F2EB]/90 border border-[#DDD6C9] rounded-xl p-3.5">
+                        <div class="text-[10px] font-bold uppercase text-[#857B6D]">Format</div>
+                        <div class="font-black mt-0.5">1414×2000 PX</div>
+                    </div>
+                    <div class="bg-[#F6F2EB]/90 border border-[#DDD6C9] rounded-xl p-3.5">
+                        <div class="text-[10px] font-bold uppercase text-[#857B6D]">Editions</div>
+                        <div class="font-black mt-0.5">TGD-001–008</div>
+                    </div>
+                    <div class="bg-[#F6F2EB]/90 border border-[#DDD6C9] rounded-xl p-3.5">
+                        <div class="text-[10px] font-bold uppercase text-[#857B6D]">Disciplines</div>
+                        <div class="font-black mt-0.5">4 Categories</div>
+                    </div>
+                    <div class="bg-[#F6F2EB]/90 border border-[#DDD6C9] rounded-xl p-3.5">
+                        <div class="text-[10px] font-bold uppercase text-[#857B6D]">Status</div>
+                        <div class="font-black mt-0.5">Active Index</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact-section" class="w-full border-t border-[#DDD6C9] bg-[#F6F2EB]/85 py-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <p class="text-[10px] font-black uppercase tracking-[0.25em] text-[#A97C50]">Contact</p>
+                <p class="text-sm font-black uppercase mt-1">The Grid Design Studio</p>
+                <p class="text-xs text-[#5C5449] mt-0.5">Print inquiries, commissions, and archival requests.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+                <a href="mailto:hello@thegriddesign.studio" class="px-4 py-2 rounded-full bg-[#2C2A27] text-[#EFEBE3] hover:bg-[#A97C50] transition-colors">
+                    hello@thegriddesign.studio
+                </a>
+                <a href="https://github.com/Github-of-dp/the-grid-design" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-[#DDD6C9] bg-[#EFEBE3] hover:border-[#A97C50] transition-colors">
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Poster-Only Lightbox (no extra side panel or empty gaps) -->
+    <div id="poster-lightbox" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-[#141311]/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+        <div class="relative inline-flex flex-col items-center max-w-full max-h-full">
+            <button onclick="closeLightbox()" aria-label="Close poster" class="self-end mb-2 w-9 h-9 rounded-full bg-[#F6F2EB] text-[#2C2A27] hover:bg-[#A97C50] hover:text-white flex items-center justify-center transition-colors cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div class="md:col-span-7 flex items-center justify-center bg-[#2C2A27] rounded-xl overflow-hidden">
-                <img id="lb-img" src="" alt="" class="max-h-[78vh] w-auto object-contain">
-            </div>
-
-            <div class="md:col-span-5 space-y-4">
-                <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#A97C50]">
-                    <span id="lb-code"></span>
-                    <span>•</span>
-                    <span id="lb-cat" class="text-[#857B6D]"></span>
-                </div>
-                <h2 id="lb-title" class="text-2xl font-black uppercase tracking-tight"></h2>
-                <p id="lb-notes" class="text-xs text-[#5C5449] leading-relaxed"></p>
-                <div class="border-t border-[#DDD6C9] pt-3 text-[10px] uppercase tracking-wider">
-                    <span class="text-[#857B6D] font-bold block">Specs</span>
-                    <span id="lb-specs" class="font-black text-[#2C2A27]"></span>
-                </div>
-                <div class="flex items-center gap-2 pt-2">
-                    <button onclick="stepLightbox(-1)" class="px-4 py-2 rounded-full bg-[#EAE3D5] hover:bg-[#DDD6C9] text-xs font-bold uppercase tracking-wider cursor-pointer">
-                        <i class="fa-solid fa-arrow-left mr-1"></i> Prev
-                    </button>
-                    <button onclick="stepLightbox(1)" class="px-4 py-2 rounded-full bg-[#2C2A27] hover:bg-[#A97C50] text-[#EFEBE3] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
-                        Next <i class="fa-solid fa-arrow-right ml-1"></i>
-                    </button>
+            <div class="relative rounded-xl overflow-hidden shadow-2xl bg-[#1C1B19]">
+                <img id="lb-img" src="" alt="" class="block max-h-[82vh] max-w-[92vw] w-auto h-auto object-contain">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141311]/90 via-[#141311]/55 to-transparent px-4 py-3 flex items-end justify-between gap-4 text-[#EFEBE3]">
+                    <div>
+                        <div class="text-[9px] font-black uppercase tracking-widest text-[#D8B48A]">
+                            <span id="lb-code"></span> • <span id="lb-cat"></span>
+                        </div>
+                        <div id="lb-title" class="text-sm font-black uppercase tracking-wide"></div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="stepLightbox(-1)" aria-label="Previous poster" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center cursor-pointer">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button onclick="stepLightbox(1)" aria-label="Next poster" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center cursor-pointer">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -147,6 +274,14 @@
         let visiblePosters = [];
         let activeFilter = 'all';
         let lightboxIndex = 0;
+        let revealObserver = null;
+
+        function updateScrollBrand() {
+            const scrolled = window.scrollY > 120;
+            document.body.classList.toggle('is-scrolled', scrolled);
+        }
+        window.addEventListener('scroll', updateScrollBrand, { passive: true });
+        updateScrollBrand();
 
         async function loadCatalog() {
             posters = FALLBACK_POSTERS;
@@ -175,16 +310,22 @@
             renderCatalog();
         }
 
+        function setSpotlight(el, active) {
+            document.body.classList.toggle('has-spotlight', active);
+            el.classList.toggle('is-hovered', active);
+        }
+
         function renderCatalog() {
             const grid = document.getElementById('poster-grid');
             visiblePosters = activeFilter === 'all' ? posters : posters.filter(p => p.category === activeFilter);
+            document.getElementById('catalog-count').textContent = `${visiblePosters.length} ${visiblePosters.length === 1 ? 'Print' : 'Prints'}`;
 
             grid.innerHTML = visiblePosters.map((p, idx) => `
                 <article
                     onclick="openLightbox(${idx})"
-                    onmouseenter="document.body.classList.add('has-hover-focus')"
-                    onmouseleave="document.body.classList.remove('has-hover-focus')"
-                    class="poster-card bg-[#F6F2EB] border border-[#DDD6C9] rounded-xl p-2.5 cursor-pointer group"
+                    onmouseenter="setSpotlight(this, true)"
+                    onmouseleave="setSpotlight(this, false)"
+                    class="poster-card reveal-card bg-[#F6F2EB] border border-[#DDD6C9] rounded-xl p-2.5 cursor-pointer group"
                 >
                     <div class="poster-frame w-full rounded-lg bg-[#2C2A27] overflow-hidden flex items-center justify-center mb-2.5">
                         <img src="${encodeURI(p.img)}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -194,23 +335,34 @@
                         <span class="text-[#A97C50]">${p.code}</span>
                         <span>${p.category}</span>
                     </div>
-                    <h2 class="text-xs font-black uppercase mt-0.5 group-hover:text-[#A97C50]">${p.title}</h2>
+                    <h3 class="text-xs font-black uppercase mt-0.5 group-hover:text-[#A97C50]">${p.title}</h3>
                 </article>
             `).join('');
+
+            if (revealObserver) revealObserver.disconnect();
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            grid.querySelectorAll('.reveal-card').forEach(card => revealObserver.observe(card));
         }
 
         function openLightbox(idx) {
             lightboxIndex = idx;
             const p = visiblePosters[lightboxIndex];
             if (!p) return;
-            document.body.classList.remove('has-hover-focus');
+            document.body.classList.remove('has-spotlight');
+            document.querySelectorAll('.poster-card.is-hovered').forEach(c => c.classList.remove('is-hovered'));
             document.getElementById('lb-img').src = encodeURI(p.img);
             document.getElementById('lb-img').alt = p.title;
             document.getElementById('lb-code').textContent = p.code;
             document.getElementById('lb-cat').textContent = p.category;
             document.getElementById('lb-title').textContent = p.title;
-            document.getElementById('lb-notes').textContent = p.notes;
-            document.getElementById('lb-specs').textContent = p.specs;
             document.getElementById('poster-lightbox').classList.remove('hidden');
         }
 
