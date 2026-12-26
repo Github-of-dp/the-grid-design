@@ -1,0 +1,66 @@
+[
+  {
+    "code": "TGD-001",
+    "title": "Ford GT40",
+    "category": "Motorsport",
+    "specs": "1414×2000 PX // 2026",
+    "img": "assets/posters/GT40.jpg",
+    "notes": "Made for Le Mans study with outlined blue/orange display type and circuit metadata."
+  },
+  {
+    "code": "TGD-002",
+    "title": "Christopher Nolan",
+    "category": "Cinema",
+    "specs": "70MM / IMAX // 1414×2000 PX",
+    "img": "assets/posters/NOLAN.png",
+    "notes": "Amber-to-black practical cinema portrait paired with tall serif lettering."
+  },
+  {
+    "code": "TGD-003",
+    "title": "Harry Styles",
+    "category": "Music",
+    "specs": "1414×2000 PX // 2026",
+    "img": "assets/posters/Harry Styles.jpg",
+    "notes": "High-contrast stage cutout layered over compressed white display type."
+  },
+  {
+    "code": "TGD-004",
+    "title": "Mexico 66 — Onitsuka Tiger",
+    "category": "Shoes",
+    "specs": "1414×2000 PX // 2026",
+    "img": "assets/posters/OT.jpg",
+    "notes": "Editorial footwear layout combining condensed headlines, outlined type, and product angles."
+  },
+  {
+    "code": "TGD-005",
+    "title": "Arjun Das",
+    "category": "Cinema",
+    "specs": "1414×2000 PX // 2026",
+    "img": "assets/posters/Arjun Das.jpg",
+    "notes": "Deep navy monochrome portrait with stacked display type and offset badge."
+  },
+  {
+    "code": "TGD-006",
+    "title": "Nivin Pauly",
+    "category": "Cinema",
+    "specs": "EST. 2010 // 1414×2000 PX",
+    "img": "assets/posters/NP.jpg",
+    "notes": "Textured green ground with cream halo cutout and arched script title."
+  },
+  {
+    "code": "TGD-007",
+    "title": "Atman — STR",
+    "category": "Cinema",
+    "specs": "1414×2000 PX // 2026",
+    "img": "assets/posters/STR.jpg",
+    "notes": "Repeating pattern ground with bold arched title and warm disc framing."
+  },
+  {
+    "code": "TGD-008",
+    "title": "Vikram",
+    "category": "Cinema",
+    "specs": "ESTD. 1999 // 1414×2000 PX",
+    "img": "assets/posters/VIKRAM.jpg",
+    "notes": "Crumpled monochrome border framing a tilted portrait and heavy slab-serif title."
+  }
+]

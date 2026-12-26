@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Grid Design — Poster Archive</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #EFEBE3;
+            background-image:
+                linear-gradient(to right, #E6DFD3 1px, transparent 1px),
+                linear-gradient(to bottom, #E6DFD3 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        @keyframes linearMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee-continuous {
+            display: flex;
+            width: max-content;
+            animation: linearMarquee 35s linear infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(169, 124, 80, 0.4); }
+            50% { transform: scale(1.03); box-shadow: 0 6px 24px rgba(169, 124, 80, 0.7); }
+        }
+        .animate-pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .premium-glass {
+            background: linear-gradient(135deg, rgba(246, 242, 235, 0.85) 0%, rgba(238, 231, 219, 0.7) 100%);
+            backdrop-filter: blur(20px) saturate(125%);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+        }
+        .poster-frame { aspect-ratio: 1414 / 2000; }
+    </style>
+</head>
+<body class="text-[#2C2A27] min-h-screen w-full flex flex-col antialiased overflow-x-hidden">
+
+    <!-- 1. PORTAL OVERLAY -->
+    <div id="welcome-portal-overlay" class="fixed inset-0 z-50 flex flex-col justify-between bg-[#EFEBE3] p-4 md:p-8 overflow-y-auto transition-opacity duration-500">
+        <header class="w-full max-w-7xl mx-auto flex justify-between items-center gap-2">
+            <div class="premium-glass px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest text-[#A97C50]">
+                The Grid Design // Estd. 2026
+            </div>
+            <div class="premium-glass px-3.5 py-1.5 rounded-full text-[10px] font-bold text-[#5C5449] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                Archive: 1414×2000 PX
+            </div>
+        </header>
+
+        <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto py-4">
+            <div class="lg:col-span-4 space-y-4 order-2 lg:order-1">
+                <div class="premium-glass p-5 rounded-2xl">
+                    <h3 class="text-[10px] font-black tracking-wider text-[#A97C50] uppercase mb-2">Catalog System</h3>
+                    <p class="text-xs text-[#5C5449] leading-relaxed font-medium">
+                        Structured poster editions driven by <code>data/posters.json</code>, archival metadata rails, and consistent print ratios.
+                    </p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 text-center space-y-5 order-1 lg:order-2">
+                <div class="bg-[#2C2A27] text-[#EFEBE3] px-6 py-5 rounded-3xl inline-block shadow-lg">
+                    <div class="text-3xl font-black tracking-tight uppercase">The Grid</div>
+                    <div class="text-[10px] tracking-[0.35em] text-[#A97C50] uppercase mt-1">Design Archive</div>
+                </div>
+                <div class="premium-glass p-6 rounded-3xl space-y-4">
+                    <p class="text-xs text-[#5C5449] leading-relaxed font-medium">
+                        Explore motorsport, cinema, music, and footwear prints, toggle wall framing, and stage new drafts.
+                    </p>
+                    <button onclick="enterArchive()" class="px-8 py-3.5 bg-[#A97C50] text-white font-black text-xs uppercase tracking-widest rounded-full cursor-pointer animate-pulse-glow">
+                        Enter Archive
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-4 order-3">
+                <div class="premium-glass p-5 rounded-2xl">
+                    <h3 class="text-[10px] font-black tracking-wider text-[#A97C50] uppercase mb-3">Index Channels</h3>
+                    <div class="grid grid-cols-2 gap-2 text-center text-[11px] font-bold">
+                        <div class="p-2.5 bg-white/60 rounded-xl border border-white/70">Motorsport</div>
+                        <div class="p-2.5 bg-white/60 rounded-xl border border-white/70">Cinema</div>
+                        <div class="p-2.5 bg-white/60 rounded-xl border border-white/70">Music</div>
+                        <div class="p-2.5 bg-white/60 rounded-xl border border-white/70">Shoes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="w-full max-w-7xl mx-auto text-center text-[9px] font-bold text-[#857B6D] uppercase tracking-wider">
+            © 2026 The Grid Design — Print & Catalog Index
+        </footer>
+    </div>
+
+    <!-- 2. MAIN ARCHIVE DASHBOARD -->
+    <div id="core-matrix-dashboard" class="hidden opacity-0 transition-opacity duration-500 min-h-screen flex flex-col">
+        <header class="w-full max-w-7xl mx-auto px-4 pt-4 pb-2">
+            <div class="bg-[#F6F2EB] border border-[#DDD6C9] rounded-2xl p-3 md:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                    <span class="bg-[#2C2A27] text-[#EFEBE3] px-2.5 py-1 rounded-lg text-xs font-black tracking-wider">TGD</span>
+                    <div id="source-status" class="bg-[#EAE3D5] text-[#2C2A27] px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider truncate">
+                        SOURCE: LOADING...
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button onclick="exportCatalogJson()" class="flex-1 sm:flex-initial px-3.5 py-2 bg-[#EAE3D5] text-[#2C2A27] rounded-full font-bold text-xs uppercase tracking-wider hover:bg-[#DDD6C9] cursor-pointer">
+                        Export JSON
+                    </button>
+                    <button onclick="toggleAddModal()" class="flex-1 sm:flex-initial px-4 py-2 bg-[#A97C50] text-white rounded-full font-bold text-xs uppercase tracking-wider hover:bg-[#8F653E] cursor-pointer">
+                        <i class="fa-solid fa-plus mr-1"></i> Add Poster
+                    </button>
+                </div>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-black tracking-tight uppercase mt-3">
+                Poster <span class="text-[#A97C50]">Catalog</span>
+            </h1>
+        </header>
+
+        <!-- Marquee -->
+        <div class="w-full border-y border-[#DDD6C9] py-2 overflow-hidden bg-[#F6F2EB]">
+            <div id="marquee-track" class="animate-marquee-continuous text-[10px] font-bold tracking-widest text-[#857B6D] uppercase whitespace-nowrap flex items-center gap-4">
+                <span>TGD-001 FORD GT40</span><span class="text-[#A97C50]">•</span>
+                <span>TGD-002 CHRISTOPHER NOLAN</span><span class="text-[#A97C50]">•</span>
+                <span>TGD-003 HARRY STYLES</span><span class="text-[#A97C50]">•</span>
+                <span>TGD-004 MEXICO 66</span><span class="text-[#A97C50]">•</span>
+                <span>TGD-001 FORD GT40</span><span class="text-[#A97C50]">•</span>
+                <span>TGD-002 CHRISTOPHER NOLAN</span><span class="text-[#A97C50]">•</span>
+                <span>TGD-003 HARRY STYLES</span><span class="text-[#A97C50]">•</span>
+                <span>TGD-004 MEXICO 66</span>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <nav class="w-full max-w-7xl mx-auto px-4 mt-3">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                <button data-filter="all" onclick="filterCatalog('all', this)" class="filter-btn px-3 py-1.5 bg-[#A97C50] text-white font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer">All Prints</button>
+                <button data-filter="Motorsport" onclick="filterCatalog('Motorsport', this)" class="filter-btn px-3 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer">Motorsport</button>
+                <button data-filter="Cinema" onclick="filterCatalog('Cinema', this)" class="filter-btn px-3 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer">Cinema</button>
+                <button data-filter="Music" onclick="filterCatalog('Music', this)" class="filter-btn px-3 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer">Music</button>
+                <button data-filter="Shoes" onclick="filterCatalog('Shoes', this)" class="filter-btn px-3 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer">Shoes</button>
+            </div>
+        </nav>
+
+        <!-- Split Grid + Inspector -->
+        <main class="w-full max-w-7xl mx-auto px-4 my-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <section id="poster-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></section>
+
+            <aside id="inspector-panel" class="lg:col-span-4 bg-[#F6F2EB] border border-[#DDD6C9] rounded-2xl p-4 space-y-4 lg:sticky lg:top-4">
+                <div class="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-[#857B6D]">
+                    <span id="insp-code">TGD-001</span>
+                    <button onclick="toggleWallMode()" class="px-2.5 py-1 rounded-full bg-[#EAE3D5] text-[#2C2A27] cursor-pointer">Wall View</button>
+                </div>
+                <div id="insp-stage" class="rounded-xl overflow-hidden bg-[#2C2A27] p-0 transition-all">
+                    <div class="poster-frame w-full bg-[#1C1B19] flex items-center justify-center overflow-hidden">
+                        <img id="insp-img" src="" alt="" class="w-full h-full object-cover hidden">
+                        <div id="insp-placeholder" class="text-[#EFEBE3] text-xs font-bold uppercase tracking-widest p-6 text-center">Loading print...</div>
+                    </div>
+                </div>
+                <div>
+                    <h2 id="insp-title" class="text-base font-black uppercase"></h2>
+                    <p id="insp-notes" class="text-xs text-[#5C5449] mt-1 leading-relaxed"></p>
+                </div>
+                <dl class="grid grid-cols-2 gap-2 text-[10px] border-t border-[#EAE3D5] pt-3">
+                    <div><dt class="text-[#857B6D] uppercase font-bold">Category</dt><dd id="insp-cat" class="font-black"></dd></div>
+                    <div><dt class="text-[#857B6D] uppercase font-bold">Specs</dt><dd id="insp-specs" class="font-black"></dd></div>
+                </dl>
+            </aside>
+        </main>
+    </div>
+
+    <!-- 3. ADD POSTER DRAFT MODAL -->
+    <div id="add-poster-modal" class="fixed inset-0 z-50 bg-[#2C2A27]/50 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-[#F6F2EB] border-2 border-[#2C2A27] max-w-md w-full rounded-2xl p-5 relative space-y-3">
+            <button onclick="toggleAddModal()" class="absolute top-3 right-3 text-[#857B6D] hover:text-[#2C2A27] cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h2 class="text-sm font-black uppercase">Stage New Poster Draft</h2>
+            <form onsubmit="addPosterDraft(event)" class="space-y-3 text-xs">
+                <input id="p-code" required placeholder="Code (e.g. TGD-009)" class="w-full bg-white border border-[#DDD6C9] px-3 py-2 rounded-lg">
+                <input id="p-title" required placeholder="Title" class="w-full bg-white border border-[#DDD6C9] px-3 py-2 rounded-lg">
+                <select id="p-cat" class="w-full bg-white border border-[#DDD6C9] px-3 py-2 rounded-lg font-bold">
+                    <option value="Motorsport">Motorsport</option>
+                    <option value="Cinema">Cinema</option>
+                    <option value="Music">Music</option>
+                    <option value="Shoes">Shoes</option>
+                </select>
+                <input id="p-specs" value="1414×2000 PX // 2026" class="w-full bg-white border border-[#DDD6C9] px-3 py-2 rounded-lg">
+                <input id="p-img" value="assets/posters/tgd-009.jpg" class="w-full bg-white border border-[#DDD6C9] px-3 py-2 rounded-lg">
+                <textarea id="p-notes" rows="2" placeholder="Short design notes..." class="w-full bg-white border border-[#DDD6C9] px-3 py-2 rounded-lg"></textarea>
+                <button type="submit" class="w-full py-2.5 bg-[#2C2A27] text-white font-bold uppercase tracking-widest text-[10px] rounded-xl cursor-pointer">Save Local Draft</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const DRAFT_KEY = 'tgd_drafts_v1';
+        const FALLBACK_POSTERS = [
+            { code: 'TGD-001', title: 'Ford GT40', category: 'Motorsport', specs: '1414×2000 PX // 2026', img: 'assets/posters/GT40.jpg', notes: 'Made for Le Mans study with outlined blue/orange display type and circuit metadata.' },
+            { code: 'TGD-002', title: 'Christopher Nolan', category: 'Cinema', specs: '70MM / IMAX // 1414×2000 PX', img: 'assets/posters/NOLAN.png', notes: 'Amber-to-black practical cinema portrait paired with tall serif lettering.' },
+            { code: 'TGD-003', title: 'Harry Styles', category: 'Music', specs: '1414×2000 PX // 2026', img: 'assets/posters/Harry Styles.jpg', notes: 'High-contrast stage cutout layered over compressed white display type.' },
+            { code: 'TGD-004', title: 'Mexico 66 — Onitsuka Tiger', category: 'Shoes', specs: '1414×2000 PX // 2026', img: 'assets/posters/OT.jpg', notes: 'Editorial footwear layout combining condensed headlines, outlined type, and product angles.' },
+            { code: 'TGD-005', title: 'Arjun Das', category: 'Cinema', specs: '1414×2000 PX // 2026', img: 'assets/posters/Arjun Das.jpg', notes: 'Deep navy monochrome portrait with stacked display type and offset badge.' },
+            { code: 'TGD-006', title: 'Nivin Pauly', category: 'Cinema', specs: 'EST. 2010 // 1414×2000 PX', img: 'assets/posters/NP.jpg', notes: 'Textured green ground with cream halo cutout and arched script title.' },
+            { code: 'TGD-007', title: 'Atman — STR', category: 'Cinema', specs: '1414×2000 PX // 2026', img: 'assets/posters/STR.jpg', notes: 'Repeating pattern ground with bold arched title and warm disc framing.' },
+            { code: 'TGD-008', title: 'Vikram', category: 'Cinema', specs: 'ESTD. 1999 // 1414×2000 PX', img: 'assets/posters/VIKRAM.jpg', notes: 'Crumpled monochrome border framing a tilted portrait and heavy slab-serif title.' }
+        ];
+
+        let posters = [];
+        let activeFilter = 'all';
+        let selectedCode = null;
+        let wallMode = false;
+
+        async function loadCatalog() {
+            const drafts = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]');
+            let base = FALLBACK_POSTERS;
+            let sourceLabel = 'SOURCE: FALLBACK SEED';
+
+            try {
+                const res = await fetch('./data/posters.json', { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length) {
+                        base = data;
+                        sourceLabel = 'SOURCE: DATA/POSTERS.JSON';
+                    }
+                }
+            } catch (_) {}
+
+            const byCode = new Map();
+            [...drafts, ...base].forEach(item => byCode.set(item.code, item));
+            posters = Array.from(byCode.values());
+            document.getElementById('source-status').textContent = `${sourceLabel} (${posters.length})`;
+            renderMarquee();
+            renderCatalog();
+        }
+
+        function renderMarquee() {
+            const items = posters.map(p => `<span>${p.code} ${p.title}</span><span class="text-[#A97C50]">•</span>`).join('');
+            document.getElementById('marquee-track').innerHTML = items + items;
+        }
+
+        function enterArchive() {
+            const overlay = document.getElementById('welcome-portal-overlay');
+            const dash = document.getElementById('core-matrix-dashboard');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                dash.classList.remove('hidden');
+                setTimeout(() => dash.classList.replace('opacity-0', 'opacity-100'), 15);
+                loadCatalog();
+            }, 400);
+        }
+
+        function filterCatalog(cat, btn) {
+            activeFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.className = 'filter-btn px-3 py-1.5 bg-[#F6F2EB] border border-[#DDD6C9] text-[#5C5449] font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer';
+            });
+            btn.className = 'filter-btn px-3 py-1.5 bg-[#A97C50] text-white font-bold rounded-full text-[10px] uppercase tracking-wide cursor-pointer';
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('poster-grid');
+            const filtered = activeFilter === 'all' ? posters : posters.filter(p => p.category === activeFilter);
+            grid.innerHTML = filtered.map(p => `
+                <article onclick="selectPoster('${p.code}')" class="bg-[#F6F2EB] border ${selectedCode === p.code ? 'border-[#A97C50]' : 'border-[#DDD6C9]'} hover:border-[#A97C50] rounded-xl p-2.5 cursor-pointer transition-all group">
+                    <div class="poster-frame w-full rounded-lg bg-[#2C2A27] overflow-hidden flex items-center justify-center mb-2.5">
+                        <img src="${encodeURI(p.img)}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none" class="text-[#EFEBE3] text-xs font-black tracking-widest uppercase px-3 text-center">${p.code}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[9px] font-black uppercase text-[#857B6D]">
+                        <span class="text-[#A97C50]">${p.code}</span>
+                        <span>${p.category}</span>
+                    </div>
+                    <h3 class="text-xs font-black uppercase mt-0.5 group-hover:text-[#A97C50]">${p.title}</h3>
+                </article>
+            `).join('');
+            if (filtered.length) {
+                const target = filtered.some(p => p.code === selectedCode) ? selectedCode : filtered[0].code;
+                selectPoster(target);
+            }
+        }
+
+        function selectPoster(code) {
+            const p = posters.find(item => item.code === code);
+            if (!p) return;
+            selectedCode = p.code;
+            document.getElementById('insp-code').textContent = p.code;
+            document.getElementById('insp-title').textContent = p.title;
+            document.getElementById('insp-notes').textContent = p.notes;
+            document.getElementById('insp-cat').textContent = p.category;
+            document.getElementById('insp-specs').textContent = p.specs;
+
+            const img = document.getElementById('insp-img');
+            const ph = document.getElementById('insp-placeholder');
+            ph.style.display = 'none';
+            img.classList.remove('hidden');
+            img.alt = p.title;
+            img.onerror = () => {
+                img.classList.add('hidden');
+                ph.style.display = 'block';
+                ph.textContent = `${p.code} — File not found at ${p.img}`;
+            };
+            img.src = encodeURI(p.img);
+        }
+
+        function toggleWallMode() {
+            wallMode = !wallMode;
+            document.getElementById('insp-stage').className = wallMode
+                ? 'rounded-xl overflow-hidden bg-[#D8D1C5] p-5 shadow-inner transition-all'
+                : 'rounded-xl overflow-hidden bg-[#2C2A27] p-0 transition-all';
+        }
+
+        function toggleAddModal() {
+            document.getElementById('add-poster-modal').classList.toggle('hidden');
+        }
+
+        function addPosterDraft(e) {
+            e.preventDefault();
+            const entry = {
+                code: document.getElementById('p-code').value.trim(),
+                title: document.getElementById('p-title').value.trim(),
+                category: document.getElementById('p-cat').value,
+                specs: document.getElementById('p-specs').value.trim(),
+                img: document.getElementById('p-img').value.trim(),
+                notes: document.getElementById('p-notes').value.trim()
+            };
+            const drafts = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]').filter(d => d.code !== entry.code);
+            drafts.unshift(entry);
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts));
+            selectedCode = entry.code;
+            e.target.reset();
+            toggleAddModal();
+            loadCatalog();
+        }
+
+        function exportCatalogJson() {
+            const blob = new Blob([JSON.stringify(posters, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'posters.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
