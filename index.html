@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>The Grid Design — Poster Archive</title>
+    <title>The Grid Design</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
     <!-- Open Graph / Link Previews -->
     <meta name="description" content="An independent archival poster index across motorsport, cinema, music, and footwear.">
-    <meta property="og:title" content="The Grid Design — Poster Archive">
-    <meta property="og:description" content="Limited visual editions built on a 1414×2000 grid. View the archive or request a print by email.">
+    <meta property="og:title" content="The Grid Design">
+    <meta property="og:description" content="Limited visual editions built on a grid. View the archive or request a print by email.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="./assets/posters/GT40.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -23,15 +23,56 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
+        :root {
+            --mx: 50vw;
+            --my: 30vh;
+        }
         html { scroll-behavior: smooth; }
         body {
             font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
             background-color: #EFEBE3;
             background-image:
-                linear-gradient(to right, #E6DFD3 1px, transparent 1px),
-                linear-gradient(to bottom, #E6DFD3 1px, transparent 1px);
-            background-size: 24px 24px;
+                radial-gradient(circle at 1px 1px, rgba(169, 124, 80, 0.24) 1px, transparent 0),
+                linear-gradient(to right, rgba(213, 204, 189, 0.65) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(213, 204, 189, 0.65) 1px, transparent 1px),
+                linear-gradient(to right, rgba(169, 124, 80, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(169, 124, 80, 0.14) 1px, transparent 1px);
+            background-size:
+                24px 24px,
+                24px 24px,
+                24px 24px,
+                120px 120px,
+                120px 120px;
+            background-position:
+                -1px -1px,
+                0 0,
+                0 0,
+                0 0,
+                0 0;
         }
+
+        /* Mouse-reactive glow + edge vignette over the drafting grid */
+        #grid-atmosphere {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background:
+                radial-gradient(520px circle at var(--mx) var(--my), rgba(246, 242, 235, 0.62), rgba(169, 124, 80, 0.08) 45%, transparent 72%),
+                radial-gradient(ellipse at center, transparent 56%, rgba(44, 42, 39, 0.11) 100%);
+        }
+
+        /* Subtle archival paper grain */
+        #paper-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.055;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
         .font-mono-code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
         @keyframes linearMarquee {
@@ -178,6 +219,10 @@
 </head>
 <body class="text-[#2C2A27] min-h-screen w-full flex flex-col antialiased overflow-x-hidden">
 
+    <!-- Drafting Grid Glow, Vignette & Archival Paper Grain -->
+    <div id="grid-atmosphere" aria-hidden="true"></div>
+    <div id="paper-grain" aria-hidden="true"></div>
+
     <!-- Spotlight blur veil -->
     <div id="spotlight-veil" class="fixed inset-0 z-30" aria-hidden="true"></div>
 
@@ -237,7 +282,7 @@
                 The Grid Design
             </h1>
             <p class="max-w-xl mx-auto text-xs sm:text-sm text-[#5C5449] leading-relaxed">
-                Curated poster studies across motorsport, cinema, music, and footwear—built on a 1414×2000 portrait grid. Available for inquiry by email.
+                Curated poster studies across motorsport, cinema, music, and footwear—built on a portrait grid. Available for inquiry by email.
             </p>
             <div class="pt-2">
                 <a href="#gallery" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2C2A27] text-[#EFEBE3] font-mono-code text-[10px] font-bold uppercase tracking-widest hover:bg-[#A97C50] transition-colors">
@@ -333,8 +378,8 @@
                 <p class="text-xs text-[#5C5449] mt-0.5">Not an open store—send a quick email with a catalog code to request a print or inquiry.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
-                <a href="mailto:hello@thegriddesign.studio?subject=Poster%20Inquiry%20%E2%80%94%20The%20Grid%20Design" class="px-4 py-2 rounded-full bg-[#2C2A27] text-[#EFEBE3] hover:bg-[#A97C50] transition-colors font-mono-code text-[11px]">
-                    <i class="fa-regular fa-envelope mr-1.5"></i> Request via Email
+                <a href="mailto:dhrupadmanoj1@gmail.com?subject=Poster%20Inquiry%20%E2%80%94%20The%20Grid%20Design" class="px-4 py-2 rounded-full bg-[#2C2A27] text-[#EFEBE3] hover:bg-[#A97C50] transition-colors font-mono-code text-[11px]">
+                    <i class="fa-regular fa-envelope mr-1.5"></i> Request via Email(dhrupadmanoj1@gmail.com)
                 </a>
                 <a href="https://github.com/Github-of-dp/the-grid-design" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-[#DDD6C9] bg-[#EFEBE3] hover:border-[#A97C50] transition-colors font-mono-code text-[11px]">
                     GitHub
@@ -353,14 +398,12 @@
 
             <!-- Right: Dark Header Bar + Large Title + Rule + Description -->
             <div class="flex-1 flex flex-col min-h-0 bg-[#F6F2EB]">
-                <!-- Top accent strip (echoing reference top bar) -->
                 <div class="h-2.5 w-full flex shrink-0">
                     <div class="flex-1 bg-[#2C2A27]"></div>
                     <div class="w-28 bg-[#A97C50]"></div>
                     <div class="w-20 bg-[#857B6D]"></div>
                 </div>
 
-                <!-- Dark Title Band -->
                 <div class="bg-[#2C2A27] text-[#EFEBE3] px-6 sm:px-9 py-6 sm:py-8 flex items-start justify-between gap-4 shrink-0">
                     <div class="min-w-0">
                         <div class="font-mono-code text-[10px] font-bold uppercase tracking-[0.28em] text-[#D8B48A] mb-2">
@@ -373,7 +416,6 @@
                     </button>
                 </div>
 
-                <!-- Body: Specs + Divider Line + Description -->
                 <div class="flex-1 overflow-y-auto px-6 sm:px-9 py-7 flex flex-col justify-between gap-6">
                     <div class="space-y-4">
                         <div id="lb-specs" class="font-mono-code text-xs font-bold uppercase tracking-[0.2em] text-[#5C5449]"></div>
@@ -381,7 +423,6 @@
                         <p id="lb-notes" class="text-base sm:text-lg text-[#2C2A27]/90 leading-relaxed"></p>
                     </div>
 
-                    <!-- Actions -->
                     <div class="pt-5 border-t border-[#DDD6C9] flex flex-wrap items-center justify-between gap-3">
                         <a id="lb-request" href="#" class="px-5 py-2.5 rounded-full bg-[#A97C50] hover:bg-[#2C2A27] text-white font-mono-code text-[11px] font-bold uppercase tracking-wider transition-colors">
                             <i class="fa-regular fa-envelope mr-1.5"></i> Request via Email
@@ -401,7 +442,7 @@
     </div>
 
     <script>
-        const STUDIO_EMAIL = 'hello@thegriddesign.studio';
+        const STUDIO_EMAIL = 'dhrupadmanoj1@gmail.com';
 
         const FALLBACK_POSTERS = [
             { code: 'TGD-001', title: 'Ford GT40', category: 'Motorsport', specs: '1414×2000 PX // 2026', img: 'assets/posters/GT40.jpg', notes: 'Made for Le Mans study with outlined blue/orange display type and circuit metadata.' },
@@ -420,6 +461,21 @@
         let viewMode = 'grid';
         let lightboxIndex = 0;
         let revealObserver = null;
+
+        // Track pointer for drafting-mat spotlight glow
+        let glowRaf = null;
+        let targetX = window.innerWidth * 0.5;
+        let targetY = window.innerHeight * 0.3;
+        window.addEventListener('pointermove', (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+            if (glowRaf) return;
+            glowRaf = requestAnimationFrame(() => {
+                document.documentElement.style.setProperty('--mx', `${targetX}px`);
+                document.documentElement.style.setProperty('--my', `${targetY}px`);
+                glowRaf = null;
+            });
+        }, { passive: true });
 
         function updateScrollBrand() {
             document.body.classList.toggle('is-scrolled', window.scrollY > 120);
