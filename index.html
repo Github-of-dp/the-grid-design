@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>The Grid Design</title>
+    <title>The Grid Design — Poster Archive</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
     <!-- Open Graph / Link Previews -->
     <meta name="description" content="An independent archival poster index across motorsport, cinema, music, and footwear.">
-    <meta property="og:title" content="The Grid Design">
+    <meta property="og:title" content="The Grid Design — Poster Archive">
     <meta property="og:description" content="Limited visual editions built on a 1414×2000 grid. View the archive or request a print by email.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="./assets/posters/GT40.jpg">
@@ -168,11 +168,11 @@
 
         /* Lightbox smooth pop animation */
         @keyframes lightboxIn {
-            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
         .lightbox-anim {
-            animation: lightboxIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: lightboxIn 250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
     </style>
 </head>
@@ -333,8 +333,8 @@
                 <p class="text-xs text-[#5C5449] mt-0.5">Not an open store—send a quick email with a catalog code to request a print or inquiry.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
-                <a href="mailto:dhrupadmanoj1@gmail.com?subject=Poster%20Inquiry%20%E2%80%94%20The%20Grid%20Design" class="px-4 py-2 rounded-full bg-[#2C2A27] text-[#EFEBE3] hover:bg-[#A97C50] transition-colors font-mono-code text-[11px]">
-                    <i class="fa-regular fa-envelope mr-1.5"></i> Request via Email (dhrupadmanoj1@gmail.com)
+                <a href="mailto:hello@thegriddesign.studio?subject=Poster%20Inquiry%20%E2%80%94%20The%20Grid%20Design" class="px-4 py-2 rounded-full bg-[#2C2A27] text-[#EFEBE3] hover:bg-[#A97C50] transition-colors font-mono-code text-[11px]">
+                    <i class="fa-regular fa-envelope mr-1.5"></i> Request via Email
                 </a>
                 <a href="https://github.com/Github-of-dp/the-grid-design" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-[#DDD6C9] bg-[#EFEBE3] hover:border-[#A97C50] transition-colors font-mono-code text-[11px]">
                     GitHub
@@ -343,47 +343,65 @@
         </div>
     </footer>
 
-    <!-- Poster Lightbox: Title on top, poster, short description below -->
-    <div id="poster-lightbox" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-[#141311]/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-        <div id="lightbox-frame" class="relative inline-flex flex-col items-stretch max-w-[92vw] max-h-[92vh] bg-[#F6F2EB] border border-[#DDD6C9] rounded-2xl p-3.5 sm:p-4 shadow-2xl lightbox-anim">
-            <!-- Top: Title + Code + Close -->
-            <div class="flex items-start justify-between gap-4 pb-3 border-b border-[#DDD6C9]">
-                <div class="min-w-0">
-                    <div class="font-mono-code text-[9px] font-bold uppercase tracking-widest text-[#A97C50]">
-                        <span id="lb-code"></span> • <span id="lb-cat" class="text-[#857B6D]"></span>
-                    </div>
-                    <h2 id="lb-title" class="text-base sm:text-lg font-bold uppercase tracking-tight text-[#2C2A27] truncate"></h2>
+    <!-- Near-Full-Screen Poster Lightbox: Poster on left, dark title bar + underline + description on right -->
+    <div id="poster-lightbox" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-[#141311]/92 backdrop-blur-md flex items-center justify-center p-2 sm:p-5">
+        <div id="lightbox-frame" class="w-[96vw] h-[94vh] bg-[#EFEBE3] border border-[#DDD6C9] rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row lightbox-anim">
+            <!-- Left: Poster Plate -->
+            <div class="md:w-[54%] h-[46vh] md:h-full bg-[#1C1B19] flex items-center justify-center p-4 sm:p-7 shrink-0">
+                <img id="lb-img" src="" alt="" class="max-h-full max-w-full w-auto h-auto object-contain rounded-lg shadow-xl">
+            </div>
+
+            <!-- Right: Dark Header Bar + Large Title + Rule + Description -->
+            <div class="flex-1 flex flex-col min-h-0 bg-[#F6F2EB]">
+                <!-- Top accent strip (echoing reference top bar) -->
+                <div class="h-2.5 w-full flex shrink-0">
+                    <div class="flex-1 bg-[#2C2A27]"></div>
+                    <div class="w-28 bg-[#A97C50]"></div>
+                    <div class="w-20 bg-[#857B6D]"></div>
                 </div>
-                <button onclick="closeLightbox()" aria-label="Close poster" class="w-8 h-8 shrink-0 rounded-full bg-[#EAE3D5] text-[#2C2A27] hover:bg-[#2C2A27] hover:text-[#EFEBE3] flex items-center justify-center transition-colors cursor-pointer">
-                    <i class="fa-solid fa-xmark text-xs"></i>
-                </button>
-            </div>
 
-            <!-- Middle: Poster only (tight fit, no side gaps) -->
-            <div class="my-3 flex items-center justify-center bg-[#1C1B19] rounded-xl overflow-hidden">
-                <img id="lb-img" src="" alt="" class="block max-h-[62vh] max-w-full w-auto h-auto object-contain">
-            </div>
+                <!-- Dark Title Band -->
+                <div class="bg-[#2C2A27] text-[#EFEBE3] px-6 sm:px-9 py-6 sm:py-8 flex items-start justify-between gap-4 shrink-0">
+                    <div class="min-w-0">
+                        <div class="font-mono-code text-[10px] font-bold uppercase tracking-[0.28em] text-[#D8B48A] mb-2">
+                            <span id="lb-code"></span> // <span id="lb-cat"></span>
+                        </div>
+                        <h2 id="lb-title" class="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight leading-[1.03]"></h2>
+                    </div>
+                    <button onclick="closeLightbox()" aria-label="Close poster" class="w-10 h-10 shrink-0 rounded-full bg-white/10 text-[#EFEBE3] hover:bg-[#A97C50] flex items-center justify-center transition-colors cursor-pointer">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
 
-            <!-- Bottom: Short description + Request & Prev/Next -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                <p id="lb-notes" class="text-xs text-[#5C5449] leading-relaxed max-w-md"></p>
-                <div class="flex items-center gap-2 shrink-0">
-                    <a id="lb-request" href="#" class="px-3.5 py-1.5 rounded-full bg-[#A97C50] hover:bg-[#2C2A27] text-white font-mono-code text-[10px] font-bold uppercase tracking-wider transition-colors">
-                        <i class="fa-regular fa-envelope mr-1"></i> Request
-                    </a>
-                    <button onclick="stepLightbox(-1)" aria-label="Previous poster" class="w-8 h-8 rounded-full bg-[#EAE3D5] hover:bg-[#DDD6C9] text-[#2C2A27] flex items-center justify-center cursor-pointer">
-                        <i class="fa-solid fa-arrow-left text-xs"></i>
-                    </button>
-                    <button onclick="stepLightbox(1)" aria-label="Next poster" class="w-8 h-8 rounded-full bg-[#EAE3D5] hover:bg-[#DDD6C9] text-[#2C2A27] flex items-center justify-center cursor-pointer">
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
+                <!-- Body: Specs + Divider Line + Description -->
+                <div class="flex-1 overflow-y-auto px-6 sm:px-9 py-7 flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <div id="lb-specs" class="font-mono-code text-xs font-bold uppercase tracking-[0.2em] text-[#5C5449]"></div>
+                        <hr class="border-0 h-[2px] bg-[#2C2A27] w-full">
+                        <p id="lb-notes" class="text-base sm:text-lg text-[#2C2A27]/90 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pt-5 border-t border-[#DDD6C9] flex flex-wrap items-center justify-between gap-3">
+                        <a id="lb-request" href="#" class="px-5 py-2.5 rounded-full bg-[#A97C50] hover:bg-[#2C2A27] text-white font-mono-code text-[11px] font-bold uppercase tracking-wider transition-colors">
+                            <i class="fa-regular fa-envelope mr-1.5"></i> Request via Email
+                        </a>
+                        <div class="flex items-center gap-2">
+                            <button onclick="stepLightbox(-1)" class="px-4 py-2 rounded-full bg-[#EAE3D5] hover:bg-[#DDD6C9] text-[#2C2A27] font-mono-code text-[11px] font-bold uppercase cursor-pointer">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Prev
+                            </button>
+                            <button onclick="stepLightbox(1)" class="px-4 py-2 rounded-full bg-[#2C2A27] hover:bg-[#A97C50] text-[#EFEBE3] font-mono-code text-[11px] font-bold uppercase cursor-pointer transition-colors">
+                                Next <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        const STUDIO_EMAIL = 'dhrupadmanoj1@gmail.com';
+        const STUDIO_EMAIL = 'hello@thegriddesign.studio';
 
         const FALLBACK_POSTERS = [
             { code: 'TGD-001', title: 'Ford GT40', category: 'Motorsport', specs: '1414×2000 PX // 2026', img: 'assets/posters/GT40.jpg', notes: 'Made for Le Mans study with outlined blue/orange display type and circuit metadata.' },
@@ -573,6 +591,7 @@
             document.getElementById('lb-code').textContent = p.code;
             document.getElementById('lb-cat').textContent = p.category;
             document.getElementById('lb-title').textContent = p.title;
+            document.getElementById('lb-specs').textContent = p.specs || '';
             document.getElementById('lb-notes').textContent = p.notes || '';
 
             const subject = encodeURIComponent(`Poster Request: ${p.code} — ${p.title}`);
